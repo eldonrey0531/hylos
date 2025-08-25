@@ -1,0 +1,220 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom slider styles to match the primary theme */
+.slider-primary {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(to right, #406170 0%, #406170 100%);
+  outline: none;
+  position: relative;
+}
+
+.slider-primary::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 36px;
+  width: 36px;
+  border-radius: 50%;
+  background: #b0c29b;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(176, 194, 155, 0.4);
+  transition: all 0.2s ease-in-out;
+  border: 4px solid #406170;
+}
+
+.slider-primary::-webkit-slider-thumb:hover {
+  background: #9bb085;
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(176, 194, 155, 0.5);
+}
+
+.slider-primary::-moz-range-thumb {
+  height: 36px;
+  width: 36px;
+  border-radius: 50%;
+  background: #b0c29b;
+  cursor: pointer;
+  border: 4px solid #406170;
+  box-shadow: 0 2px 8px rgba(176, 194, 155, 0.4);
+  transition: all 0.2s ease-in-out;
+  -moz-appearance: none;
+}
+
+.slider-primary::-moz-range-thumb:hover {
+  background: #9bb085;
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(176, 194, 155, 0.5);
+}
+
+.slider-primary::-moz-range-track {
+  height: 6px;
+  border-radius: 3px;
+  background: #406170;
+  border: none;
+}
+
+/* Slider container with larger end circles */
+.slider-container {
+  position: relative;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+}
+
+.slider-container::before,
+.slider-container::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #406170;
+  z-index: 1;
+}
+
+.slider-container::before {
+  left: 8px;
+}
+
+.slider-container::after {
+  right: 8px;
+}
+
+/* Custom switch styles with borders for inactive state */
+.switch-toggle {
+  background-color: #ece8de;
+  border: 2px solid #406170;
+  transition: all 0.3s ease;
+}
+
+.switch-toggle.active {
+  background-color: #406170;
+  border: 2px solid #406170;
+}
+
+.switch-toggle::after {
+  background-color: #406170;
+  border: 2px solid #ece8de;
+  transition: all 0.3s ease;
+}
+
+.switch-toggle.active::after {
+  background-color: white;
+  border: 1px solid #ece8de;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+/* Form focus states */
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(64, 97, 112, 0.15);
+}
+
+/* Button hover effects */
+button {
+  transition: all 0.2s ease-in-out;
+}
+
+/* Card hover effects */
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* Custom shadow utilities */
+.shadow-3xl {
+  box-shadow: 0 35px 60px -12px rgba(0, 0, 0, 0.25);
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #406170, #5a7a8a);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Custom checkbox styles */
+input[type="checkbox"]:checked {
+  background-color: #406170;
+  border-color: #406170;
+}
+
+input[type="checkbox"]:focus {
+  ring-color: #406170;
+  border-color: #406170;
+}
+
+/* Ensure Raleway font is applied with bold weight */
+body {
+  font-family: 'Raleway', system-ui, sans-serif;
+  font-weight: 700;
+}
+
+/* Make all text elements use Raleway and bold by default */
+* {
+  font-family: 'Raleway', system-ui, sans-serif;
+  font-weight: 700;
+}
+
+/* Hidden date input for calendar popup */
+.hidden-date-input {
+  position: absolute;
+  left: -9999px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Enhanced border thickness for form elements */
+input[type="text"], 
+input[type="email"], 
+input[type="tel"], 
+select, 
+textarea {
+  border-width: 3px !important;
+}
+
+/* Enhanced border thickness for buttons and choices */
+button {
+  border-width: 3px !important;
+}
+
+/* Preferences section buttons should have normal border thickness */
+.preferences-section button {
+  border-width: 2px !important;
+}
+
+/* Add border-3 utility class */
+.border-3 {
+  border-width: 3px;
+}
+
+.border-b-3 {
+  border-bottom-width: 3px;
+}
